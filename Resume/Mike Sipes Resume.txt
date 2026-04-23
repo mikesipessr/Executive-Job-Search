@@ -1,0 +1,110 @@
+﻿Michael (Mike) Sipes Sr.
+Winchester, CA • 760-532-2362 • mike@sipes.com
+linkedin.com/in/mikesipessr • github.com/mikesipessr • mikesipes.me 
+________________
+
+
+PRINCIPAL SOFTWARE ENGINEER | AI SYSTEMS | HEALTHCARE TECHNOLOGY
+Principal-level engineer with 25+ years of experience architecting scalable SaaS platforms and distributed systems, with deep specialization in AI-powered healthcare applications, LLM-driven architectures, and intelligent automation.
+Expert in designing and delivering production-grade AI systems, including agent-based workflows, RAG pipelines, and clinical decision-support tools that improve operational efficiency and enable data-driven outcomes.
+Proven leader in modernizing legacy systems, defining technical strategy, and delivering high-impact solutions across startups and enterprise environments. Equally effective as a hands-on architect and technical leader driving execution.
+________________
+
+
+CORE EXPERTISE
+AI / LLM Systems
+* LLM integrations (OpenAI, Claude), prompt engineering, structured outputs
+* RAG pipelines, retrieval optimization, semantic search architectures
+* AI agent orchestration, workflow automation, task chaining
+* Evaluation frameworks, guardrails, hallucination mitigation
+* Clinical AI systems and decision-support platforms
+Architecture & Platforms
+* Distributed systems, microservices, event-driven architecture
+* Multi-tenant SaaS platforms, high-scale system design
+* API-first architecture, system integration, data pipelines
+Cloud & Engineering
+* Microsoft Azure (Functions, Service Bus, WebJobs, Blob Storage)
+* CI/CD, DevOps, production reliability
+* .NET / .NET Core, ASP.NET, REST APIs
+Frontend & Cross-Platform
+* Angular, React, modern web applications
+* Blazor, .NET MAUI, cross-platform mobile
+* Swift (iOS), device integrations (LiDAR)
+Data
+* SQL Server, T-SQL
+* Data modeling, transformation pipelines, API integrations
+________________
+
+
+PROFESSIONAL EXPERIENCE
+Invene, LLC
+Lead Software Engineer
+July 2023 – Present
+Led architecture and development of an AI-powered clinical automation platform, leveraging LLMs, structured data pipelines, and agent-based orchestration to streamline healthcare workflows and decision-making.
+Key Contributions:
+* Architected an enterprise AI agent platform enabling automated clinical workflows including lab interpretation, pre-visit summaries, and order generation
+* Designed modular AI orchestration framework (agent-based / MCP-style) supporting structured outputs, task chaining, and multi-step reasoning
+* Built production-grade LLM workflows using OpenAI and Claude APIs with domain-specific prompt engineering and validation layers
+* Developed RAG-based clinical data pipelines for ingestion, normalization, and AI-driven insights
+* Implemented AI guardrails and evaluation frameworks to improve reliability, reduce hallucinations, and enforce structured outputs in clinical contexts
+* Delivered cross-platform applications using .NET MAUI and Blazor, enabling shared web/mobile codebases
+* Contributed to Angular-based frontends for modern healthcare applications
+* Built native iOS components using Swift, integrating LiDAR for advanced device capabilities
+* Led development of a computer vision + LiDAR prototype for automated eyeglass prescription generation (Hello Eyes)
+* Named contributor on patent-pending optical measurement technology
+* Mentored engineers and set architectural direction across multiple projects
+* Owned technical hiring and evaluation for engineering roles, defining interview standards and conducting coding assessments to ensure strong alignment with architecture, quality, and delivery expectations
+________________
+
+
+Fusion Media / Reachya / Close the Gap
+Lead Software Engineer
+February 2014 – June 2023
+Led architecture and delivery of enterprise-scale SaaS platforms and high-throughput messaging systems for major clients including Intel and PriceSmart.
+Key Contributions:
+* Architected and built Reachya, a multi-tenant messaging platform on Azure supporting real-time SMS/MMS at scale
+* Designed event-driven, high-throughput systems using Azure Service Bus and distributed processing patterns
+* Modernized legacy platforms into scalable ASP.NET Core applications, significantly improving performance and maintainability
+* Directed cross-functional engineering teams, establishing architecture standards and delivery processes
+________________
+
+
+EOS International (SirsiDynix)
+Lead Software Engineer
+January 2012 – February 2014
+* Led transition from legacy desktop systems to web-based SaaS architecture
+* Delivered scalable ASP.NET solutions for global library systems
+* Contributed to product improvements supporting successful acquisition
+________________
+
+
+Fat Cat, Inc. (NewHomesDirectory.com)
+Development Manager / Team Lead
+June 2006 – January 2012
+* Re-architected legacy platform into a scalable cloud-based system (AWS)
+* Enabled significant business growth through improved scalability and performance
+* Led engineering team and technical strategy
+________________
+
+
+Earlier Experience
+Lead Software Engineer | Co-Founder | Software Engineer
+ 1997 – 2006
+* Co-founded Physician.com, building a web platform for physician communication and tools
+* Led full lifecycle development across multiple platforms and technologies
+* Established strong foundation in scalable web architecture and data systems
+________________
+
+
+SELECTED AI & INNOVATION WORK
+* AI Clinical Automation Platform – LLM-driven system for healthcare workflow automation and decision support
+* RAG-Based Clinical Data System – Retrieval-driven architecture for structured medical insights
+* LiDAR Computer Vision System – Prototype for optical measurement and prescription generation (patent-pending)
+________________
+
+
+ADDITIONAL STRENGTHS
+* Deep expertise in healthcare systems, clinical workflows, and regulated environments
+* Strong background in startup and high-growth environments
+* Ability to operate across architecture, execution, and technical leadership
+* Skilled at translating complex technical systems into business value

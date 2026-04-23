@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Settings — Executive Job Search{% endblock %}
+
+{% block content %}
+
+<div class="max-w-2xl mx-auto">
+    <h1 class="text-2xl font-bold mb-6">API Settings</h1>
+
+    {% if saved %}
+    <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6 flex items-center gap-3">
+        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-green-800 font-medium">Settings saved! Your API keys are active now — go search for jobs.</span>
+    </div>
+    {% endif %}
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+        <p class="text-sm text-gray-500 mb-6">
+            Adding API keys enables inline job results directly in the app. Without keys, the app still generates
+            direct search links for all major job boards. All APIs below have free tiers.
+        </p>
+
+        <form method="POST" class="space-y-6">
+            <!-- Adzuna -->
+            <fieldset class="border border-gray-200 rounded-lg p-4">
+                <legend class="text-sm font-semibold text-gray-700 px-2">Adzuna API</legend>
+                <p class="text-xs text-gray-400 mb-3">
+                    Free: 250 requests/day &mdash;
+                    <a href="https://developer.adzuna.com/" target="_blank" class="text-primary-600 underline">Get your keys</a>
+                </p>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">App ID</label>
+                        <input type="text" name="adzuna_id" value="{{ config.ADZUNA_APP_ID }}"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none"
+                               placeholder="Your Adzuna App ID">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">App Key</label>
+                        <input type="text" name="adzuna_key" value="{{ config.ADZUNA_APP_KEY }}"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none"
+                               placeholder="Your Adzuna App Key">
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- JSearch -->
+            <fieldset class="border border-gray-200 rounded-lg p-4">
+                <legend class="text-sm font-semibold text-gray-700 px-2">JSearch (RapidAPI)</legend>
+                <p class="text-xs text-gray-400 mb-3">
+                    Free: 200 requests/month &mdash; aggregates Indeed, LinkedIn, Glassdoor &mdash;
+                    <a href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch" target="_blank" class="text-primary-600 underline">Get your key</a>
+                </p>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">RapidAPI Key</label>
+                    <input type="text" name="jsearch_key" value="{{ config.JSEARCH_API_KEY }}"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none"
+                           placeholder="Your RapidAPI key">
+                </div>
+            </fieldset>
+
+            <!-- Anthropic (AI Matching) -->
+            <fieldset class="border border-purple-200 rounded-lg p-4 bg-purple-50/30">
+                <legend class="text-sm font-semibold text-purple-700 px-2">Anthropic (AI Job Matching)</legend>
+                <p class="text-xs text-gray-400 mb-3">
+                    Enables AI-powered match scoring using Claude &mdash; analyzes your resume against each job &mdash;
+                    <a href="https://console.anthropic.com/" target="_blank" class="text-primary-600 underline">Get your key</a>
+                </p>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">API Key</label>
+                    <input type="password" name="anthropic_key" value="{{ config.ANTHROPIC_API_KEY }}"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none"
+                           placeholder="sk-ant-...">
+                </div>
+            </fieldset>
+
+            <button type="submit" class="w-full py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors">
+                Save Settings
+            </button>
+        </form>
+    </div>
+
+    <div class="text-center">
+        <a href="/" class="text-sm text-primary-600 hover:underline">&larr; Back to search</a>
+    </div>
+</div>
+
+{% endblock %}

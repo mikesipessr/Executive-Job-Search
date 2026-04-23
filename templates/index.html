@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Executive Job Search — Home{% endblock %}
+
+{% block content %}
+
+<!-- Profile Card -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+    <div class="flex flex-col md:flex-row md:items-start gap-6">
+        <!-- Avatar -->
+        <div class="w-16 h-16 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-2xl font-bold shrink-0">
+            {{ profile.name[0] }}
+        </div>
+        <div class="flex-1">
+            <h1 class="text-2xl font-bold text-gray-900">{{ profile.name }}</h1>
+            {% if profile.summary %}
+            <p class="text-gray-500 mt-1">{{ profile.summary }}</p>
+            {% endif %}
+            <div class="flex flex-wrap gap-3 mt-2 text-sm text-gray-500">
+                {% if profile.location %}
+                <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    {{ profile.location }}
+                </span>
+                {% endif %}
+                {% if profile.years_experience %}
+                <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    {{ profile.years_experience }}+ years experience
+                </span>
+                {% endif %}
+            </div>
+
+            <!-- Skills -->
+            <div class="mt-4">
+                <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2">Skills detected from resume</h3>
+                <div class="flex flex-wrap gap-2">
+                    {% for skill in profile.skills + profile.sub_skills %}
+                    <span class="px-2 py-1 bg-primary-50 text-primary-700 rounded-full text-xs font-medium">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Industries -->
+            {% if profile.industries %}
+            <div class="mt-3">
+                <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2">Industry focus</h3>
+                <div class="flex flex-wrap gap-2">
+                    {% for ind in profile.industries %}
+                    <span class="px-2 py-1 bg-accent-50 text-accent-700 rounded-full text-xs font-medium">{{ ind }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Search Box -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+    <h2 class="text-lg font-semibold mb-4">Search for jobs</h2>
+    <form action="/search" method="GET" class="space-y-3">
+        <div class="flex flex-col md:flex-row gap-3">
+            <input
+                type="text" name="q" placeholder="Job title, skills, or keywords..."
+                class="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none"
+                required
+            >
+            <input
+                type="text" name="location" id="location-input" placeholder="Location (city, state)"
+                value=""
+                class="md:w-56 px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none disabled:bg-gray-100 disabled:text-gray-400"
+                disabled
+            >
+            <button type="submit" class="px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors">
+                Search Jobs
+            </button>
+        </div>
+        <div class="flex items-center gap-2">
+            <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" name="remote" value="1" id="remote-toggle" class="sr-only peer" checked onchange="document.getElementById('location-input').disabled = this.checked; if(this.checked) document.getElementById('location-input').value = '';">
+                <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-600"></div>
+            </label>
+            <span class="text-sm text-gray-600">Remote only</span>
+            <input type="hidden" name="remote" id="remote-hidden" value="1">
+        </div>
+    </form>
+    <script>
+        // Keep hidden field in sync so the value is always submitted
+        const toggle = document.getElementById('remote-toggle');
+        const hidden = document.getElementById('remote-hidden');
+        const locInput = document.getElementById('location-input');
+        function syncRemote() {
+            hidden.value = toggle.checked ? '1' : '0';
+            locInput.disabled = toggle.checked;
+            if (toggle.checked) locInput.value = '';
+        }
+        toggle.addEventListener('change', syncRemote);
+        syncRemote();
+    </script>
+</div>
+
+<!-- Suggested Searches -->
+<div>
+    <h2 class="text-lg font-semibold mb-3">Suggested searches based on your resume</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {% for q in suggested_queries %}
+        <a href="/search?q={{ q | urlencode }}&remote=1"
+           class="block p-4 bg-white rounded-lg border border-gray-200 hover:border-primary-400 hover:shadow-md transition-all group">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center group-hover:bg-primary-100 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <span class="text-sm font-medium text-gray-700 group-hover:text-primary-700">{{ q }}</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
